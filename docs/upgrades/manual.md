@@ -91,7 +91,7 @@ By default, the script installs the latest version in the `stable` channel. To i
 Or:
 
 ```powershell
-.\install.ps1 -Channel Latest
+.\install.ps1 -Channel latest
 ```
 
 After the node is running the upgraded version, verify that it is Ready, then uncordon it:
