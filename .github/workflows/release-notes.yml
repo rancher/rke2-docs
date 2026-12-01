@@ -1,0 +1,39 @@
+name: Collect Release Notes
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '0 6 * * 1' # every Monday at 6:00 AM
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  collect-all:
+    if: github.repository == 'rancher/rke2-docs'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - name: Install dos2unix
+        run: sudo apt-get update && sudo apt-get install -y dos2unix
+      - name: Generate release notes
+        run: scripts/collect-all-release-notes.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get current month and year
+        id: date
+        run: echo "month_year=$(date +'%B %Y')" >> $GITHUB_ENV
+      - name: Commit release notes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -b update-release-notes
+          git add docs/release-notes/*
+          git commit -s -m "update release-notes/v1.XX.X.md $month_year"
+          git push -f --set-upstream origin update-release-notes
+      - name: Create pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create --title "Update release notes for $month_year" \
+          --body "Automated release notes update" --base main --repo ${{ github.repository }}
+
