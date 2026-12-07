@@ -422,6 +422,12 @@ To run a cloud provider's own CCM instead (AWS, Azure, GCP, OpenStack, and so on
 . Deploy the external CCM before nodes are expected to become fully schedulable. Prefer an RKE2 xref:../add-ons/helm.adoc[`HelmChart`] with `spec.bootstrap: true` so the chart is applied early enough in cluster bootstrap (the same pattern used for other bootstrap-critical components).
 . Configure the CCM for your cloud according to the provider's documentation. Node addresses and provider IDs then come from the cloud instance metadata APIs rather than the RKE2 flag values.
 
+[IMPORTANT]
+.Version Gate
+====
+Starting with the October 2026 releases (v1.36.6+rke2r1 and v1.37.2+rke2r1), when `cloud-provider-name` is set to `external`, the embedded CCM is disabled automatically and `disable-cloud-controller: true` is no longer needed.
+====
+
 [NOTE]
 ====
 If you disable the built-in CCM without deploying and correctly configuring an external substitute, nodes can remain tainted with `node.cloudprovider.kubernetes.io/uninitialized` and stay unschedulable. Do not set kubelet `cloud-provider=external` unless an external CCM is actually running and able to clear that taint.

@@ -6,12 +6,113 @@
 ,Before upgrading from earlier releases, be sure to read the Kubernetes https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#urgent-upgrade-notes[Urgent Upgrade Notes].
 ====
 
-| Version | Release date | Kubernetes | Etcd | Containerd | Runc | Metrics-server | CoreDNS | Ingress-Nginx | Helm-controller | Traefik | Canal (Default) | Calico | Cilium | Multus | | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | | [v1.37.2+rke2r1](v1.37.X.md#release-v1372rke2r1) | Nov 05 2026| [v1.37.2](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1372) | [v3.7.1-k3s3](https://github.com/k3s-io/etcd/releases/tag/v3.7.1-k3s3) | [v2.3.7-k3s1](https://github.com/k3s-io/containerd/releases/tag/v2.3.7-k3s1) | [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3) | [v0.9.0](https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.0) | [v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) | [v1.14.5-hardened2](https://github.com/rancher/ingress-nginx/releases/tag/v1.14.5-hardened2) | [v0.17.9](https://github.com/k3s-io/helm-controller/releases/tag/v0.17.9) | [v3.7.16](https://github.com/traefik/traefik/releases/tag/v3.7.16) | [Flannel v0.28.10](https://github.com/flannel-io/flannel/releases/tag/v0.28.10) +
+| Version | Release date | Kubernetes | Etcd | Containerd | Runc | Metrics-server | CoreDNS | Ingress-Nginx | Helm-controller | Traefik | Canal (Default) | Calico | Cilium | Multus | | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | | [v1.37.3+rke2r1](v1.37.X.md#release-v1373rke2r1) | Dec 02 2026| [v1.37.3](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1373) | [v3.7.1-k3s3](https://github.com/k3s-io/etcd/releases/tag/v3.7.1-k3s3) | [v2.3.7-k3s1](https://github.com/k3s-io/containerd/releases/tag/v2.3.7-k3s1) | [v1.4.4](https://github.com/opencontainers/runc/releases/tag/v1.4.4) | [v0.9.1](https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.1) | [v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) | [v1.14.5-hardened2](https://github.com/rancher/ingress-nginx/releases/tag/v1.14.5-hardened2) | [v0.17.11](https://github.com/k3s-io/helm-controller/releases/tag/v0.17.11) | [v3.7.20](https://github.com/traefik/traefik/releases/tag/v3.7.20) | [Flannel v0.28.11](https://github.com/flannel-io/flannel/releases/tag/v0.28.11) +
+[Calico v3.33.1](https://docs.tigera.io/calico/latest/release-notes/#v3.33) | [v3.33.1](https://docs.tigera.io/calico/latest/release-notes/#v3.33) | [v1.20.5](https://github.com/cilium/cilium/releases/tag/v1.20.5) | [v4.3.2](https://github.com/k8snetworkplumbingwg/multus-cni/releases/tag/v4.3.2) | | [v1.37.2+rke2r1](v1.37.X.md#release-v1372rke2r1) | Nov 05 2026| [v1.37.2](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1372) | [v3.7.1-k3s3](https://github.com/k3s-io/etcd/releases/tag/v3.7.1-k3s3) | [v2.3.7-k3s1](https://github.com/k3s-io/containerd/releases/tag/v2.3.7-k3s1) | [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3) | [v0.9.0](https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.0) | [v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) | [v1.14.5-hardened2](https://github.com/rancher/ingress-nginx/releases/tag/v1.14.5-hardened2) | [v0.17.9](https://github.com/k3s-io/helm-controller/releases/tag/v0.17.9) | [v3.7.16](https://github.com/traefik/traefik/releases/tag/v3.7.16) | [Flannel v0.28.10](https://github.com/flannel-io/flannel/releases/tag/v0.28.10) +
 [Calico v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v1.20.4](https://github.com/cilium/cilium/releases/tag/v1.20.4) | [v4.3.1](https://github.com/k8snetworkplumbingwg/multus-cni/releases/tag/v4.3.1) | | [v1.37.1+rke2r1](v1.37.X.md#release-v1371rke2r1) | Sep 30 2026| [v1.37.1](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1371) | [v3.7.1-k3s3](https://github.com/k3s-io/etcd/releases/tag/v3.7.1-k3s3) | [v2.3.4-k3s1](https://github.com/k3s-io/containerd/releases/tag/v2.3.4-k3s1) | [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3) | [v0.9.0](https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.0) | [v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) | [v1.14.5-hardened2](https://github.com/rancher/ingress-nginx/releases/tag/v1.14.5-hardened2) | [v0.17.9](https://github.com/k3s-io/helm-controller/releases/tag/v0.17.9) | [v3.7.13](https://github.com/traefik/traefik/releases/tag/v3.7.13) | [Flannel v0.28.9](https://github.com/flannel-io/flannel/releases/tag/v0.28.9) +
 [Calico v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v1.20.2](https://github.com/cilium/cilium/releases/tag/v1.20.2) | [v4.3.1](https://github.com/k8snetworkplumbingwg/multus-cni/releases/tag/v4.3.1) | | [v1.37.0+rke2r1](v1.37.X.md#release-v1370rke2r1) | Sep 14 2026| [v1.37.0](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1370) | [v3.7.1-k3s1](https://github.com/k3s-io/etcd/releases/tag/v3.7.1-k3s1) | [v2.3.4-k3s1](https://github.com/k3s-io/containerd/releases/tag/v2.3.4-k3s1) | [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3) | [v0.9.0](https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.0) | [v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) | [v1.14.5-hardened2](https://github.com/rancher/ingress-nginx/releases/tag/v1.14.5-hardened2) | [v0.17.7](https://github.com/k3s-io/helm-controller/releases/tag/v0.17.7) | [v3.7.13](https://github.com/traefik/traefik/releases/tag/v3.7.13) | [Flannel v0.28.9](https://github.com/flannel-io/flannel/releases/tag/v0.28.9) +
 [Calico v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v3.32.2](https://docs.tigera.io/calico/latest/release-notes/#v3.32) | [v1.20.1](https://github.com/cilium/cilium/releases/tag/v1.20.1) | [v4.3.1](https://github.com/k8snetworkplumbingwg/multus-cni/releases/tag/v4.3.1) |
 
 {blank} +
+
+== Release https://github.com/rancher/rke2/releases/tag/v1.37.3+rke2r1[v1.37.3+rke2r1]
+
+// v1.37.3+rke2r1
+
+This release updates Kubernetes to v1.37.3.
+
+*Important Note*
+
+If your server (control-plane) nodes were not started with the `--token` CLI flag or config file key, a randomized token was generated during initial cluster startup. This key is used both for joining new nodes to the cluster, and for encrypting cluster bootstrap data within the datastore. Ensure that you retain a copy of this token, as is required when restoring from backup.
+
+You may retrieve the token value from any server already joined to the cluster:
+
+[,bash]
+----
+cat /var/lib/rancher/rke2/server/token
+----
+
+=== Changes since v1.37.2+rke2r1:
+
+* Updatecli backports https://github.com/rancher/rke2/pull/11702[(#11702)]
+* Updatecli: Include branch name in Traefik PR title https://github.com/rancher/rke2/pull/11712[(#11712)]
+* Fix: change how rke2-packaging is downloaded/build and fix CI https://github.com/rancher/rke2/pull/11739[(#11739)]
+* Bump gateway API to 1.7.0 https://github.com/rancher/rke2/pull/11743[(#11743)]
+* Handle iptables-legacy rules for KUBE-SVC https://github.com/rancher/rke2/pull/11735[(#11735)]
+* Bump rke2-security-responder https://github.com/rancher/rke2/pull/11760[(#11760)]
+* Bump Traefik v3.7.19 https://github.com/rancher/rke2/pull/11778[(#11778)]
+* Add updateCLI for rke2 cloud provider https://github.com/rancher/rke2/pull/11767[(#11767)]
+* Bump etcd image to v3.7.1-k3s3-build20261119 https://github.com/rancher/rke2/pull/11812[(#11812)]
+* Update Kubernetes Metrics Server chart 3.14.7 https://github.com/rancher/rke2/pull/11914[(#11914)]
+* Update CoreDNS chart to 1.50.801 https://github.com/rancher/rke2/pull/11908[(#11908)]
+* Update klipper-helm image https://github.com/rancher/rke2/pull/11912[(#11912)]
+* Tests/docker: make /sys and /run rshared on test node containers https://github.com/rancher/rke2/pull/11897[(#11897)]
+* Bump rke2-multus to 4.3.203 https://github.com/rancher/rke2/pull/11875[(#11875)]
+* Updatecli backports https://github.com/rancher/rke2/pull/11860[(#11860)]
+* Scripts/validate: normalize flannel and calico version prefix https://github.com/rancher/rke2/pull/11902[(#11902)]
+* Updatecli: read ingress-nginx prime tag from the selected chart https://github.com/rancher/rke2/pull/11931[(#11931)]
+* Update hardened runtime images https://github.com/rancher/rke2/pull/11909[(#11909)]
+* Update Canal with Calico and Flannel latest version https://github.com/rancher/rke2/pull/11926[(#11926)]
+* Update Cilium chart to 1.20.501 https://github.com/rancher/rke2/pull/11828[(#11828)]
+* Update Kubernetes Metrics Server chart 3.14.7 https://github.com/rancher/rke2/pull/11847[(#11847)]
+* Tests/docker/dualstack: wait for rke2-coredns helm job https://github.com/rancher/rke2/pull/11946[(#11946)]
+* Update bundled charts and images https://github.com/rancher/rke2/pull/11954[(#11954)]
+* Updatecli: use retrieve_image_tag.sh for coredns and traefik images https://github.com/rancher/rke2/pull/11956[(#11956)]
+* Updatecli: label PRs with kind/updatecli https://github.com/rancher/rke2/pull/11963[(#11963)]
+* Updatecli: fix skipped image updates for charts that share a version https://github.com/rancher/rke2/pull/11970[(#11970)]
+* Dockerfile: upgrade installed packages during apk add https://github.com/rancher/rke2/pull/11978[(#11978)]
+* Update CNI charts https://github.com/rancher/rke2/pull/11935[(#11935)]
+* Update bundled charts and images https://github.com/rancher/rke2/pull/11968[(#11968)]
+* Add explicit zstd binary to match library https://github.com/rancher/rke2/pull/11992[(#11992)]
+* Charts: Bump Harvester CSI Driver to 0.1.35 https://github.com/rancher/rke2/pull/11989[(#11989)]
+ ** Bump Harvester CSI Driver to v0.2.12 (upstream chart 0.1.35) with golang.org/x/net security updates. Carry snapshotter timeout and leader-election improvements, and preserve another default StorageClass during upgrades. Fresh-install default behavior and CSI sidecar versions are unchanged.
+* Bump Traefik v3.7.20 https://github.com/rancher/rke2/pull/12008[(#12008)]
+* Update to v1.37.3-rke2r1 and Go 1.26.11 https://github.com/rancher/rke2/pull/12020[(#12020)]
+* Move to calico 3.33.X, with PRIME support https://github.com/rancher/rke2/pull/12001[(#12001)]
+* Backports and k3s bump for 2026-11 https://github.com/rancher/rke2/pull/12028[(#12028)]
+ ** Bump k3s
+ ** Clear the immutable flag on erofs snapshotter blobs in rke2-uninstall.sh
+ ** Fix package and SELinux module removal on SUSE in rke2-uninstall.sh
+ ** Copy additional calico operator types
+ ** Check all static pods every iteration of the reconcile retry
+* Bump rke2-snapshot-controller to 5.4.4 and image to v8.7.0-build20261126 https://github.com/rancher/rke2/pull/12042[(#12042)]
+* Fix arm64 PR build overlay mounts https://github.com/rancher/rke2/pull/12060[(#12060)]
+* Fix undefined matrix key in prime-suite CNI e2e test https://github.com/rancher/rke2/pull/12080[(#12080)]
+* Update CNI charts https://github.com/rancher/rke2/pull/12076[(#12076)]
+* Fix Calico Docker Hub airgap image list https://github.com/rancher/rke2/pull/12084[(#12084)]
+ ** Include the Calico image in the Docker Hub Calico airgap image list.
+* Update bundled charts and images https://github.com/rancher/rke2/pull/12054[(#12054)]
+* Update hardened runtime images https://github.com/rancher/rke2/pull/12035[(#12035)]
+* Bump rancher-vsphere-cpi to 1.16.8 and cloud-provider-vsphere to v1.37.0-build20261126 https://github.com/rancher/rke2/pull/12066[(#12066)]
+* Fix: wait for confirmed etcd removal before static-pod cleanup https://github.com/rancher/rke2/pull/12090[(#12090)]
+* Fix windows calico binary name https://github.com/rancher/rke2/pull/12094[(#12094)]
+* Bump rancher-vsphere-cpi to 1.16.9 and cloud-provider-vsphere to v1.37.0-build20261130 https://github.com/rancher/rke2/pull/12106[(#12106)]
+* Bump kine to v0.17.8 https://github.com/rancher/rke2/pull/12112[(#12112)]
+* Fixed confdir flag on windows calico https://github.com/rancher/rke2/pull/12125[(#12125)]
+
+== Charts Versions
+
+| Component | Version |
+| -- | -- |
+| rke2-cilium | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-cilium/rke2-cilium-1.20.503.tgz[1.20.503] |
+| rke2-canal | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-canal/rke2-canal-3.33.108-build20261130.tgz[3.33.108-build20261130] |
+| rke2-calico | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-calico/rke2-calico-3.33.104.tgz[3.33.104] |
+| rke2-calico-crd | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-calico/rke2-calico-crd-3.33.101.tgz[3.33.101] |
+| rke2-coredns | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-coredns/rke2-coredns-1.50.804.tgz[1.50.804] |
+| rke2-ingress-nginx | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-ingress-nginx/rke2-ingress-nginx-4.15.121.tgz[4.15.121] |
+| rke2-gateway-api-crd | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-gateway-api-crd/rke2-gateway-api-crd-1.7.1.tgz[1.7.1] |
+| rke2-metrics-server | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-metrics-server/rke2-metrics-server-3.14.9.tgz[3.14.9] |
+| rke2-multus | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-traefik/rke2-multus-4.3.208.tgz[4.3.208] |
+| rancher-vsphere-csi | https://github.com/rancher/rke2-charts/raw/main/assets/rancher-vsphere-csi/rancher-vsphere-csi-3.8.0-rancher1.tgz[3.8.0-rancher1] |
+| rancher-vsphere-cpi | https://github.com/rancher/rke2-charts/raw/main/assets/rancher-vsphere-cpi/rancher-vsphere-cpi-1.16.9.tgz[1.16.9] |
+| harvester-cloud-provider | https://github.com/rancher/rke2-charts/raw/main/assets/harvester-cloud-provider/harvester-cloud-provider-0.2.1700.tgz[0.2.1700] |
+| harvester-csi-driver | https://github.com/rancher/rke2-charts/raw/main/assets/harvester-cloud-provider/harvester-csi-driver-0.1.3501.tgz[0.1.3501] |
+| rke2-security-responder | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-security-responder/rke2-security-responder-0.1.1001.tgz[0.1.1001] |
+| rke2-snapshot-controller | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-snapshot-controller/rke2-snapshot-controller-5.4.4.tgz[5.4.4] |
+| rke2-snapshot-controller-crd | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-snapshot-controller/rke2-snapshot-controller-crd-5.4.4.tgz[5.4.4] |
+| rke2-traefik | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-traefik/rke2-traefik-42.4.203.tgz[42.4.203] |
+| rke2-traefik-crd | https://github.com/rancher/rke2-charts/raw/main/assets/rke2-traefik/rke2-traefik-crd-42.4.203.tgz[42.4.203] |
+
+'''
 
 == Release https://github.com/rancher/rke2/releases/tag/v1.37.2+rke2r1[v1.37.2+rke2r1]
 

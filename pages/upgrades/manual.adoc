@@ -33,6 +33,11 @@ When attempting to upgrade to a new version of RKE2, the https://kubernetes.io/d
 
 == Upgrade RKE2 Using the Installation Script
 
+[tabs]
+=====
+Linux::
++
+--
 To upgrade RKE2 from an older version you can re-run the installation script using the same flags, for example:
 
 [,sh]
@@ -73,6 +78,57 @@ systemctl restart rke2-server
 # Agent nodes:
 systemctl restart rke2-agent
 ----
+
+--
+
+Windows Agent::
++
+--
+
+First, drain the Windows agent node from a machine with `kubectl` access:
+
+[,sh]
+----
+kubectl drain <node-name> --ignore-daemonsets
+----
+
+On the Windows node, open PowerShell with Administrator privileges. Stop the RKE2 service, download and run the installation script, and then start the service:
+
+[,powershell]
+----
+Stop-Service rke2
+
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/rancher/rke2/master/install.ps1 -OutFile install.ps1
+.\install.ps1
+
+Start-Service rke2
+----
+
+By default, the script installs the latest version in the `stable` channel. To install a specific version or use a different channel, pass `-Version` or `-Channel` to the script. For example:
+
+[,powershell]
+----
+.\install.ps1 -Version 'vX.Y.Z+rke2rN'
+----
+
+Or:
+
+[,powershell]
+----
+.\install.ps1 -Channel latest
+----
+
+After the node is running the upgraded version, verify that it is Ready, then uncordon it:
+
+[,sh]
+----
+kubectl get node <node-name>
+kubectl uncordon <node-name>
+----
+
+--
+
+=====
 
 == Manually Upgrade RKE2 Using the Binary
 
