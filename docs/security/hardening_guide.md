@@ -13,7 +13,7 @@ For more details about evaluating a hardened cluster against the official CIS be
 RKE2 is designed to be "hardened by default" and pass the majority of the Kubernetes CIS controls without modification. There are a few notable exceptions to this that require manual intervention to fully pass the CIS Benchmark:
 
 1. RKE2 will not modify the host operating system. Therefore, you, the operator, must make a few host-level modifications.
-2. Certain CIS controls for Network Policies and Pod Security Standards (or Pod Security Policies (PSP) on RKE2 versions prior to v1.25) will restrict the functionality of the cluster. You must opt into having RKE2 configure these for you. To help ensure these requirements are met, RKE2 can be started with the `profile` flag set to `cis` or `cis-1.23` depending on the RKE2 version. 
+2. Certain CIS controls for Network Policies and Pod Security Standards (or Pod Security Policies (PSP) on RKE2 versions prior to v1.25) will restrict the functionality of the cluster. You must opt into having RKE2 configure these for you. To help ensure these requirements are met, RKE2 can be started with the `profile` flag set to `cis` or `cis-1.23` depending on the RKE2 version. If you only need to run etcd as a non-root user without the rest of the CIS hardening, use `profile: etcd` instead; see [etcd-only hardening](#etcd-only-hardening).
 
 :::note
 This guide assumes that RKE2 has been installed, but is not yet running. If you have already started RKE2, you will need to stop the RKE2 service.
@@ -63,7 +63,7 @@ RKE2 will also check the same kernel parameters that the kubelet does and exit w
 
 ### Etcd is configured properly
 
-The CIS Benchmark requires that the etcd data directory be owned by the `etcd` user and group. This implicitly requires the etcd process run as the host-level `etcd` user. To achieve this, RKE2 takes several steps when started with a valid `cis` or `cis-1.XX` profile:
+The CIS Benchmark requires that the etcd data directory be owned by the `etcd` user and group. This implicitly requires the etcd process run as the host-level `etcd` user. To achieve this, RKE2 takes several steps when started with a valid `cis` or `cis-1.XX` profile, or with `profile: etcd` (see [etcd-only hardening](#etcd-only-hardening)):
 
 1. Check that the `etcd` user and group exists on the host. If they don't, exit with an error.
 2. Create etcd's data directory with `etcd` as the user and group owner.
@@ -157,6 +157,67 @@ When the `profile` flag is set it does the following:
 
 </TabItem>
 </Tabs>
+
+## etcd-only hardening
+
+The `etcd` profile is a lighter-weight alternative to the `cis` profile. It applies only the etcd-related hardening described in [Etcd is configured properly](#etcd-is-configured-properly), plus restrictive file permissions on the static pod manifests. It does not enable Pod Security Admission restricted mode, create network policies, configure API server audit logging, or change any Kubernetes component flags.
+
+Use it when you need etcd to run as a non-root user but do not want the rest of the CIS hardening package, or when you prefer to configure the remaining controls yourself.
+
+:::note
+`profile: etcd` is available on RKE2 v1.30 and newer. The `profile` flag accepts a single value, so `etcd` and `cis` cannot be combined. `profile: cis` already includes everything that `profile: etcd` does.
+:::
+
+### Host-level requirements
+
+The `etcd` user and group must exist on every server node before RKE2 starts. This is the same requirement as for the `cis` profile. See [Etcd is configured properly](#etcd-is-configured-properly) for the `useradd` command and the note about where the user and group must be defined.
+
+The kernel parameter and `protect-kernel-defaults` steps in this guide are not required by the `etcd` profile.
+
+### Configuration
+
+Add the following to `/etc/rancher/rke2/config.yaml` on each server node:
+
+```yaml
+profile: "etcd"
+```
+
+### What the `etcd` profile does
+
+When RKE2 is started with `profile: etcd`, it does the following:
+
+1. Checks that the `etcd` user and group exist on the host. If they don't, RKE2 exits with a fatal error.
+2. Configures the etcd static pod to run as the etcd user and group, by setting the pod's `SecurityContext` (`RunAsUser` and `RunAsGroup`).
+3. Sets the ownership of the etcd data directory, and of the certificate files mounted into the etcd pod, to the `etcd` user and group.
+4. Applies more restrictive file permissions (600 vs 644) to all static pod manifests in `/var/lib/rancher/rke2/agent/pod-manifests`. This is not limited to the etcd manifest; the manifests for the other control plane components and kube-proxy are affected as well.
+
+### Differences from the `cis` profile
+
+| Hardening applied by RKE2 | `profile: etcd` | `profile: cis` |
+| - | - | - |
+| etcd static pod runs as the `etcd` user and group | Yes | Yes |
+| etcd data directory owned by `etcd:etcd` | Yes | Yes |
+| 600 permissions on all static pod manifests | Yes | Yes |
+| Host check for the `etcd` user and group | Yes | Yes |
+| Kernel parameter checks | No | Yes |
+| kubelet `protect-kernel-defaults` set to `true` | No | Yes |
+| Pod Security Admission restricted mode | No | Yes |
+| Network policies on the built-in namespaces | No | Yes |
+| API server audit log configuration and default audit policy | No | Yes |
+| kube-apiserver hardening flags, such as `service-account-extend-token-expiration=false` | No | Yes |
+
+If you use `profile: etcd` and still want to meet the CIS controls that only `profile: cis` applies, you must configure them yourself, for example with the `kube-apiserver-arg` and `kubelet-arg` options in `config.yaml`, your own network policies and a Pod Security Admission configuration.
+
+### Verify the configuration
+
+After RKE2 has started, check the ownership of the etcd data directory and the permissions of the etcd manifest on a server node:
+
+```bash
+sudo stat -c '%U:%G %a' /var/lib/rancher/rke2/server/db/etcd
+sudo stat -c '%a' /var/lib/rancher/rke2/agent/pod-manifests/etcd.yaml
+```
+
+The first command should report `etcd:etcd 700` and the second should report `600`.
 
 ## Kubernetes runtime requirements
 
@@ -296,7 +357,7 @@ Ensure that the etcd data directory ownership is set to `etcd:etcd`.
 etcd is a highly-available key-value store used by Kubernetes deployments for persistent storage of all of its REST API objects. This data directory should be protected from any unauthorized reads or writes. It should be owned by `etcd:etcd`.
 
 **Remediation**  
-This can be remediated by creating an `etcd` user and group as described [above](#etcd-is-configured-properly).
+This can be remediated by creating an `etcd` user and group as described [above](#etcd-is-configured-properly) and starting RKE2 with `profile: cis` or [`profile: etcd`](#etcd-only-hardening).
 
 ### Control 5.1.5
 Ensure that default service accounts are not actively used
