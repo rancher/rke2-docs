@@ -216,7 +216,7 @@ This is done in 2 steps:
 :::warning ingress-nginx EOL
 [ingress-nginx went EOL](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) in March 2026. No new images or fixes are expected. Please switch to Traefik using [our migration guide](../reference/ingress_migration.md) or become a [Rancher Prime user](https://www.suse.com/products/rancher/) for an extended support period. 
 
-In v1.36, RKE2 still includes `ingress-nginx` with a deprecated status. In v1.37, `ingress-nginx` is removed and unavailable for new clusters; existing clusters may operate in "dual-ingress" mode with both `ingress-nginx` and Traefik or switch entirely to Traefik. 
+In v1.36, RKE2 still includes ingress-nginx but with a deprecated status. In v1.37, ingress-nginx is removed and unavailable for new clusters; existing clusters may operate in "dual-ingress" mode with both [ingress-nginx and Traefik](https://docs.rke2.io/reference/ingress_migration#2-update-rke2-configuration) or switch entirely to Traefik.
 
 Starting in v1.38, `ingress-nginx` is removed entirely and Traefik is the default ingress controller. Existing clusters still using `ingress-nginx` will fail upon upgrade to v1.38 and must migrate to Traefik prior to upgrading. 
 :::
