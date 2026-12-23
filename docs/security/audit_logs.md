@@ -9,7 +9,9 @@ Kube-apiserver audit logs record the requests made to the Kubernetes API server.
 * **Security monitoring:** Detect unauthorized access or privilege escalation.
 * **Troubleshooting:** Track down the source of configuration changes or failed deployments.
 * **Compliance:** Ensure audit trails are in place for regulatory requirements.
-
+:::note 
+If running in CIS Hardened Mode (`profile: cis`) auditing is configured automatically. For more details, see [hardening guide](./hardening_guide.md#api-server-audit-configuration)
+:::
 ## Enable kube-apiserver audit logging
 
 Complete the following steps on every RKE2 server node.
